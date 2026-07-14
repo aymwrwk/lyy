@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>❤️ Tenho uma pergunta...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:linear-gradient(180deg,#ff5c93,#ff88b0,#ffd4e2);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+}
+
+.card{
+
+width:92%;
+max-width:400px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+padding:25px;
+border-radius:28px;
+text-align:center;
+color:white;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+animation:entrada .8s;
+
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(60px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+img{
+
+width:160px;
+height:160px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+margin-bottom:20px;
+
+}
+
+h1{
+
+font-size:30px;
+margin-bottom:10px;
+
+}
+
+p{
+
+line-height:1.6;
+margin-bottom:25px;
+
+}
+
+button{
+
+width:100%;
+padding:16px;
+border:none;
+border-radius:40px;
+font-size:18px;
+margin-top:12px;
+cursor:pointer;
+transition:.25s;
+
+}
+
+#sim{
+
+background:#ff006a;
+color:white;
+
+}
+
+#sim:active{
+
+transform:scale(.95);
+
+}
+
+#nao{
+
+background:white;
+color:#ff006a;
+
+}
+
+#resultado{
+
+display:none;
+animation:entrada .5s;
+
+}
+
+canvas{
+
+position:fixed;
+left:0;
+top:0;
+pointer-events:none;
+
+}
+
+.heart{
+
+position:fixed;
+top:-30px;
+font-size:22px;
+animation:cair linear forwards;
+
+}
+
+@keyframes cair{
+
+to{
+
+transform:translateY(120vh) rotate(360deg);
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confete"></canvas>
+
+<div class="card">
+
+<div id="inicio">
+
+<img src="foto.jpg">
+
+<h1>❤️ Oi...</h1>
+
+<p>
+
+Talvez essa seja uma surpresa...
+
+Mesmo depois de tudo, você sabe que eu ainda continuo te amando, 
+e sei que a nossa história ainda não acabou mesmo a gente se afastando tanto..
+
+Quero saber apenas uma coisa...
+
+</p>
+
+<h2 style="margin-bottom:20px;">
+Você aceita namorar comigo? 💖
+</h2>
+
+<button id="sim">
+💖 Sim, quero
+</button>
+
+<button id="nao">
+🥺 Ainda não
+</button>
+
+</div>
+
+<div id="resultado">
+
+<h1>❤️</h1>
+
+<h2>
+
+Você acabou de fazer meu coração sorrir.
+
+</h2>
+
+<p>
+
+Prometo que essa nova fase será construída com carinho, respeito e muito amor.
+
+Obrigado por acreditar em nós novamente.
+
+💖
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function criarCoracao(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8000);
+
+}
+
+setInterval(criarCoracao,350);
+
+const nao=document.getElementById("nao");
+
+nao.addEventListener("click",()=>{
+
+const frases=[
+
+"Tem certeza? 🥺",
+
+"Pensa mais um pouquinho ❤️",
+
+"Eu espero você 💖",
+
+"Você é muito especial."
+
+];
+
+nao.innerHTML=frases[Math.floor(Math.random()*frases.length)];
+
+});
+
+const canvas=document.getElementById("confete");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let confetes=[];
+
+function criarConfete(){
+
+for(let i=0;i<180;i++){
+
+confetes.push({
+
+x:Math.random()*canvas.width,
+
+y:-20,
+
+r:Math.random()*6+3,
+
+dy:Math.random()*5+2,
+
+dx:(Math.random()-0.5)*4,
+
+c:`hsl(${Math.random()*360},100%,60%)`
+
+});
+
+}
+
+}
+
+function animar(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetes.forEach(c=>{
+
+ctx.fillStyle=c.c;
+
+ctx.beginPath();
+
+ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+
+ctx.fill();
+
+c.y+=c.dy;
+
+c.x+=c.dx;
+
+});
+
+requestAnimationFrame(animar);
+
+}
+
+animar();
+
+document.getElementById("sim").onclick=()=>{
+
+criarConfete();
+
+document.getElementById("inicio").style.display="none";
+
+document.getElementById("resultado").style.display="block";
+
+};
+
+</script>
+
+</body>
+</html>
